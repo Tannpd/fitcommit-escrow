@@ -1,16 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Roboto+Mono:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Teko:wght@300;400;600;700;900&display=swap');
 
 :root {
-  --bg-carbon: #08080a;
-  --bg-console: #111116;
+  --bg-carbon: #050507;
+  --bg-panel: #0d0d12;
   --border-volt: #ccff00;
-  --border-volt-dim: rgba(204, 255, 0, 0.1);
+  --border-volt-dim: rgba(204, 255, 0, 0.12);
   --neon-cyan: #00f0ff;
-  --neon-cyan-dim: rgba(0, 240, 255, 0.1);
+  --neon-cyan-dim: rgba(0, 240, 255, 0.15);
   --crimson-red: #ff003c;
-  --crimson-red-dim: rgba(255, 0, 60, 0.1);
+  --crimson-red-dim: rgba(255, 0, 60, 0.2);
   --energetic-green: #00ff66;
-  --energetic-green-dim: rgba(0, 255, 102, 0.1);
+  --energetic-green-dim: rgba(0, 255, 102, 0.2);
+  --border-tech: #1f1f2e;
   --font-sports: 'Teko', sans-serif;
   --font-race: 'Racing Sans One', sans-serif;
   --font-mono: 'Roboto Mono', monospace;
@@ -24,57 +25,308 @@
 
 body {
   background-color: var(--bg-carbon);
-  color: #e2e8f0;
+  color: #cfd4dc;
   font-family: var(--font-mono);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  /* Carbon fiber background texture */
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  /* Carbon fiber + tech grid background pattern */
   background-image:
-    linear-gradient(45deg, #111115 25%, transparent 25%), 
-    linear-gradient(-45deg, #111115 25%, transparent 25%), 
-    linear-gradient(45deg, transparent 75%, #111115 75%), 
-    linear-gradient(-45deg, transparent 75%, #111115 75%);
-  background-size: 8px 8px;
-  background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
+    linear-gradient(rgba(204, 255, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(204, 255, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(45deg, #09090b 25%, transparent 25%), 
+    linear-gradient(-45deg, #09090b 25%, transparent 25%), 
+    linear-gradient(45deg, transparent 75%, #09090b 75%), 
+    linear-gradient(-45deg, transparent 75%, #09090b 75%);
+  background-size: 30px 30px, 30px 30px, 8px 8px, 8px 8px, 8px 8px, 8px 8px;
+  background-position: 0 0, 0 0, 0 0, 0 4px, 4px -4px, -4px 0px;
 }
 
-/* --- THE SINGLE-CARD SPORTS CONSOLE --- */
-.console-card {
-  width: 100%;
-  max-width: 720px;
-  background: var(--bg-console);
+/* --- FULL SCREEN 3-PANEL LAYOUT --- */
+.hud-layout {
+  display: grid;
+  grid-template-columns: 340px 1fr 340px;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
   border: 4px solid var(--border-volt);
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 20px var(--border-volt-dim);
-  padding: 24px;
+  box-shadow: inset 0 0 30px rgba(204, 255, 0, 0.1), 0 0 30px rgba(0, 0, 0, 0.8);
+  position: relative;
+}
+
+@media (max-width: 1024px) {
+  .hud-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow-y: auto;
+  }
+}
+
+/* --- THE HUD PANELS --- */
+.hud-panel {
+  background: rgba(13, 13, 18, 0.95);
+  border-right: 2px solid var(--border-tech);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   position: relative;
   overflow: hidden;
 }
 
-/* Sports Hardware Watch Buttons on the top */
-.watch-button-panel {
+.hud-panel-right {
+  border-right: none;
+  border-left: 2px solid var(--border-tech);
+}
+
+/* Scrollable contents inside panels */
+.hud-panel-scroll {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+/* --- DECORATIVE PANEL GREEBLES --- */
+.hud-panel::before {
+  content: '+';
+  position: absolute;
+  top: 6px; left: 8px;
+  color: var(--border-volt);
+  font-size: 11px;
+  font-family: monospace;
+  opacity: 0.7;
+}
+
+.hud-panel::after {
+  content: '+';
+  position: absolute;
+  top: 6px; right: 8px;
+  color: var(--border-volt);
+  font-size: 11px;
+  font-family: monospace;
+  opacity: 0.7;
+}
+
+.hud-panel-bottom-greeble {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: var(--border-volt);
+  opacity: 0.5;
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
+/* Glowing Neon Elements */
+.glow-volt {
+  color: var(--border-volt);
+  text-shadow: 0 0 5px var(--border-volt), 0 0 15px var(--border-volt), 0 0 30px rgba(204, 255, 0, 0.8), 0 0 2px #fff;
+}
+
+.glow-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 5px var(--neon-cyan), 0 0 15px var(--neon-cyan), 0 0 30px rgba(0, 240, 255, 0.8), 0 0 2px #fff;
+}
+
+.glow-red {
+  color: var(--crimson-red);
+  text-shadow: 0 0 5px var(--crimson-red), 0 0 15px var(--crimson-red), 0 0 30px rgba(255, 0, 60, 0.8);
+}
+
+.glow-green {
+  color: var(--energetic-green);
+  text-shadow: 0 0 5px var(--energetic-green), 0 0 15px var(--energetic-green), 0 0 30px rgba(0, 255, 102, 0.8);
+}
+
+/* --- MOCK WIDGETS FOR LEFT PANEL --- */
+.mock-widget-card {
+  background: #09090d;
+  border: 1px solid var(--border-tech);
+  padding: 16px;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.mock-widget-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.mock-widget-card.slashed::before {
+  background: var(--crimson-red);
+  box-shadow: 0 0 8px var(--crimson-red);
+}
+
+.weekly-mileage-chart {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: flex-end;
+  height: 80px;
+  margin-top: 12px;
+}
+
+.mileage-bar {
+  background: var(--border-volt-dim);
+  border: 1px solid var(--border-volt);
+  width: 100%;
+  transition: height 0.3s ease;
+  box-shadow: 0 0 5px var(--border-volt-dim);
+}
+
+.mileage-bar:hover {
+  background: var(--border-volt);
+  box-shadow: 0 0 10px var(--border-volt);
+}
+
+.mileage-label {
+  text-align: center;
+  font-size: 8px;
+  color: #61617a;
+  margin-top: 4px;
+}
+
+/* --- THE VEIL MONITOR (CENTER FIELD) --- */
+.center-header {
+  border-bottom: 2px solid var(--border-tech);
+  padding: 24px;
+  background: #09090d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.center-title {
+  font-family: var(--font-race);
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  color: #fff;
+  line-height: 26px;
+}
+
+.center-chamber {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 30px;
+}
+
+/* Circular Pace dial styling */
+.pace-gauge-wrapper {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px dashed var(--neon-cyan);
+  position: relative;
+  margin: 0 auto 24px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #101017 40%, transparent 70%);
+  box-shadow: 0 0 25px var(--neon-cyan-dim);
+  animation: slow-pulsate 3s infinite alternate;
+}
+
+.pace-gauge-glow {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--border-volt-dim);
+  border-top-color: var(--border-volt);
+  animation: dial-rotate 4s linear infinite;
+}
+
+@keyframes slow-pulsate {
+  0% { box-shadow: 0 0 15px var(--neon-cyan-dim); }
+  100% { box-shadow: 0 0 30px rgba(0, 240, 255, 0.3); }
+}
+
+.pace-gauge-text {
+  font-family: var(--font-sports);
+  font-size: 56px;
+  line-height: 48px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(255,255,255,0.2);
+}
+
+/* SVG EKG live panel */
+.ekg-panel {
+  height: 50px;
+  border: 1px solid var(--border-tech);
+  background: #050508;
   margin-bottom: 24px;
-  border-bottom: 2px dashed var(--border-volt-dim);
-  padding-bottom: 16px;
+  position: relative;
+}
+
+.ekg-svg {
+  width: 100%;
+  height: 100%;
+  stroke: var(--border-volt);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: ekg-draw 3s linear infinite;
+}
+
+/* --- THE CRITICAL TELEMETRY LOGGER --- */
+.terminal-console-hud {
+  flex-grow: 1;
+  background: #040406;
+  border: none;
+  color: var(--border-volt);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 16px;
+  overflow-y: auto;
+  line-height: 18px;
+  box-shadow: inset 0 0 15px #000;
+}
+
+.terminal-line-scrolling {
+  margin-bottom: 6px;
+  border-bottom: 1px solid #111116;
+  padding-bottom: 4px;
+}
+
+/* Sports input text fields */
+.sports-input-field {
+  width: 100%;
+  background: #050508;
+  border: 2px solid var(--border-tech);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.sports-input-field:focus {
+  border-color: var(--border-volt);
+  box-shadow: 0 0 10px var(--border-volt-dim);
 }
 
 .watch-button {
   background: #181822;
-  color: #6a7282;
-  border: 2px solid #323246;
+  color: #8b949e;
+  border: 1.5px solid var(--border-tech);
   font-family: var(--font-sports);
-  font-size: 24px;
+  font-size: 20px;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  padding: 8px 12px;
+  letter-spacing: 0.5px;
+  padding: 8px 16px;
   cursor: pointer;
   transition: all 0.2s ease;
-  text-align: center;
+  width: 100%;
 }
 
 .watch-button:hover {
@@ -89,97 +341,18 @@ body {
   box-shadow: 0 0 15px var(--border-volt-dim);
 }
 
-/* --- LIVE SVG EKG MONITOR PATH --- */
-.ekg-panel {
-  height: 60px;
-  border: 1px solid #1a1a24;
-  background: #09090d;
-  margin-bottom: 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-.ekg-svg {
-  width: 100%;
-  height: 100%;
-  stroke: var(--neon-cyan);
-  stroke-width: 2;
-  fill: none;
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: ekg-draw 4s linear infinite;
-  opacity: 0.7;
-}
-
-@keyframes ekg-draw {
-  to { stroke-dashoffset: 0; }
-}
-
-/* Big HUD metric values */
-.hud-value {
-  font-family: var(--font-sports);
-  font-size: 54px;
-  font-weight: 900;
-  line-height: 50px;
-  color: #fff;
-  text-transform: uppercase;
-}
-
-.hud-label {
-  font-size: 11px;
-  color: #80809b;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-/* --- THE CIRCULAR BIOMETRIC CADENCE DIAL --- */
-.biometric-dial-wrap {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  border: 4px double #1f1f2e;
-  position: relative;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #09090d;
-}
-
-.biometric-dial-glowing-ring {
-  position: absolute;
-  top: 6px; left: 6px; right: 6px; bottom: 6px;
-  border-radius: 50%;
-  border: 2px dashed var(--neon-cyan);
-  animation: dial-rotate 20s linear infinite;
-  opacity: 0.4;
-}
-
-@keyframes dial-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.biometric-dial-value {
-  font-family: var(--font-sports);
-  font-size: 48px;
-  color: #fff;
-  line-height: 40px;
-  text-align: center;
-}
-
-/* --- RED CARD / GREEN CARD STAMPS --- */
+/* Slashed stamps overlay */
 .referee-card-stamp {
   font-family: var(--font-sports);
   font-size: 32px;
   letter-spacing: 2px;
   font-weight: bold;
   text-align: center;
-  padding: 10px 20px;
-  margin: 20px auto;
+  padding: 8px 20px;
+  margin: 16px auto;
   text-transform: uppercase;
   border: 4px solid currentColor;
-  transform: rotate(-4deg);
+  transform: rotate(-3deg);
   display: table;
   animation: slam-stamp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -187,77 +360,57 @@ body {
 .stamp-red-card {
   color: var(--crimson-red);
   background: var(--crimson-red-dim);
-  box-shadow: 0 0 20px var(--crimson-red-dim);
+  box-shadow: 0 0 15px var(--crimson-red-dim);
 }
 
 .stamp-green-card {
   color: var(--energetic-green);
   background: var(--energetic-green-dim);
-  box-shadow: 0 0 20px var(--energetic-green-dim);
+  box-shadow: 0 0 15px var(--energetic-green-dim);
 }
 
-@keyframes slam-stamp {
-  0% { transform: scale(3) rotate(35deg); opacity: 0; }
-  100% { transform: scale(1) rotate(-4deg); opacity: 1; }
-}
-
-/* --- CHEAT PROBABILITY SCANNER METER --- */
 .cheat-scanner-meter {
-  margin: 20px 0;
+  margin: 16px 0;
 }
 
 .cheat-scanner-header {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  color: #80809b;
+  color: #8b949e;
   margin-bottom: 6px;
 }
 
 .cheat-scanner-bar {
   height: 12px;
-  background: #09090d;
-  border: 1px solid #1f1f2e;
-  position: relative;
-  overflow: hidden;
+  background: #050508;
+  border: 1px solid var(--border-tech);
+  padding: 1px;
 }
 
 .cheat-scanner-fill {
   height: 100%;
   width: 0;
   transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 0 10px currentColor;
+  box-shadow: 0 0 8px currentColor;
 }
 
-/* Sports inputs form fields */
-.sports-input-field {
-  width: 100%;
-  background: #09090d;
-  border: 2px solid #1f1f2e;
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  padding: 12px;
-  outline: none;
-  transition: all 0.2s ease;
+/* Horizontal race bibs history list */
+.bib-scroll-area {
+  max-height: 250px;
+  overflow-y: auto;
+  margin-top: 14px;
 }
 
-.sports-input-field:focus {
-  border-color: var(--border-volt);
-  box-shadow: 0 0 10px var(--border-volt-dim);
-}
-
-/* Finished ticket race bib design */
 .race-bib-ticket {
-  background: #fdfdfd;
+  background: #fcfcfc;
   color: #111;
-  padding: 20px;
-  border-left: 10px solid var(--border-volt);
+  padding: 12px 16px;
+  border-left: 6px solid var(--border-volt);
   font-family: var(--font-sports);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
-  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -278,40 +431,75 @@ body {
 
 .race-bib-number {
   font-family: var(--font-race);
-  font-size: 40px;
+  font-size: 26px;
   color: #111;
   opacity: 0.8;
-  line-height: 36px;
 }
 
-/* Coach's audit deck card */
 .coach-decree-card {
-  background: #0b0c10;
-  border-left: 4px solid var(--border-volt);
-  padding: 16px;
-  margin-top: 14px;
+  background: #09090d;
+  border-left: 3px solid var(--border-volt);
+  padding: 14px;
+  margin-top: 16px;
 }
 
 .coach-title-ticker {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--border-volt);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
   margin-bottom: 6px;
 }
 
-/* System CRT stream monitor in the console */
-.watch-crt-log {
-  background: #020203;
-  border: 1px solid #161622;
-  padding: 10px;
-  color: #ccff00;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  height: 90px;
-  overflow-y: auto;
-  margin-top: 24px;
+/* --- KEYFRAME ANIMATIONS --- */
+@keyframes dial-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
-.watch-log-line {
-  margin-bottom: 3px;
+
+@keyframes ekg-draw {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes slam-stamp {
+  0% {
+    transform: scale(3) rotate(-15deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.9) rotate(-3deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(-3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes blip-pulse-active {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes blip-pulse-active-overlay {
+  0% {
+    box-shadow: inset 0 0 30px rgba(204, 255, 0, 0.1), 0 0 15px rgba(204, 255, 0, 0.2);
+  }
+  100% {
+    box-shadow: inset 0 0 60px rgba(204, 255, 0, 0.3), 0 0 35px rgba(204, 255, 0, 0.5);
+  }
 }
